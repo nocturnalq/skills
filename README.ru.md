@@ -33,7 +33,7 @@ tests/                          Тесты для scripts/skills.py
 
 ## Установка на ноутбук
 
-Требования: git и Python 3.9 или новее.
+Требования: git и Python 3.10 или новее.
 
 ```sh
 git clone git@github.com:nocturnalq/skills.git ~/github/skills

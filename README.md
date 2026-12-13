@@ -31,7 +31,7 @@ Skills that other tools installed stay as they are.
 
 ## Install on a laptop
 
-Requirements: git and Python 3.9 or later.
+Requirements: git and Python 3.10 or later.
 
 ```sh
 git clone git@github.com:nocturnalq/skills.git ~/github/skills
