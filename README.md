@@ -141,6 +141,7 @@ Run the tests locally with `python3 -m unittest discover -s tests`.
 | --- | --- | --- | --- | --- |
 | [asd-ste100](skills/third-party/asd-ste100/SKILL.md) | third-party | Rewrites ambiguous tool descriptions, prompts, and error messages in Simplified Technical English. | [danyuchn/asd-ste100-skill@`b390edb`](https://github.com/danyuchn/asd-ste100-skill/tree/b390edb3521d5bc53f9cba0d4f2abfd7311464c7) | [LICENSE](skills/third-party/asd-ste100/LICENSE) |
 | [asd-ste100-ru](skills/third-party/asd-ste100-ru/SKILL.md) | third-party | Rewrites Russian text in simplified technical Russian following section 8.2 of GOST R 58049-2017. | [ztemerbekov/asd-ste100-ru-skill@`72d3f89`](https://github.com/ztemerbekov/asd-ste100-ru-skill/tree/72d3f8929ee3a65d0803ccd8cd6fabda1a227f62/skills/asd-ste100-ru) | [LICENSE](skills/third-party/asd-ste100-ru/LICENSE) |
+| [ponytail](skills/third-party/ponytail/SKILL.md) | third-party | Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human understands in one read. | [DietrichGebert/ponytail@`5cc6136`](https://github.com/DietrichGebert/ponytail/tree/5cc61361772831d090f2f4c37129580d3be692ff/skills/ponytail) | [LICENSE](skills/third-party/ponytail/LICENSE) |
 
 <!-- END catalog -->
 
