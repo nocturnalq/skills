@@ -1,0 +1,14 @@
+{
+  "asd-ste100": {
+    "repo": "https://github.com/danyuchn/asd-ste100-skill",
+    "path": ".",
+    "commit": "b390edb3521d5bc53f9cba0d4f2abfd7311464c7",
+    "summary": "Rewrites ambiguous tool descriptions, prompts, and error messages in Simplified Technical English."
+  },
+  "asd-ste100-ru": {
+    "repo": "https://github.com/ztemerbekov/asd-ste100-ru-skill",
+    "path": "skills/asd-ste100-ru",
+    "commit": "72d3f8929ee3a65d0803ccd8cd6fabda1a227f62",
+    "summary": "Rewrites Russian text in simplified technical Russian following section 8.2 of GOST R 58049-2017."
+  }
+}

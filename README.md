@@ -1,56 +1,148 @@
 # Agent skills
 
-A collection of personal and third-party skills for Codex and Claude Code.
+[Русская версия](README.ru.md)
+
+This repository holds personal and third-party skills for Claude Code and Codex.
+One git clone installs them globally on a laptop.
+
+## How it works
 
 ```text
 skills/
-  personal/                Skills I write and maintain
-  third-party/             Skills imported from upstream projects
-    asd-ste100/
-      SKILL.md
-      LICENSE
-      examples/
-      references/
-      scripts/
-    asd-ste100-ru/
-      SKILL.md
-      LICENSE
-      agents/
-      assets/
-      evals/
-      gost-r-58049-8.2.md
-      scripts/
+  personal/<name>/SKILL.md      Skills I write and maintain
+  third-party/<name>/SKILL.md   Copies of skills from upstream repositories, pinned to a commit
+third-party.json                Upstream repository, path, and commit of each third-party skill
+scripts/skills.py               Create, copy, check, and install skills (Python 3, git)
+tests/                          Tests for scripts/skills.py
 ```
 
-| Skill | What it does | Source |
+`scripts/skills.py install` creates one symlink per skill in each agent's global skill directory:
+
+| Agent | Global skill directory | Invoke a skill |
 | --- | --- | --- |
-| [asd-ste100](skills/third-party/asd-ste100/SKILL.md) | Rewrites ambiguous tool descriptions, prompts, and error messages in Simplified Technical English. | [danyuchn/asd-ste100-skill at `b390edb`](https://github.com/danyuchn/asd-ste100-skill/tree/b390edb3521d5bc53f9cba0d4f2abfd7311464c7) · [MIT](skills/third-party/asd-ste100/LICENSE) |
-| [asd-ste100-ru](skills/third-party/asd-ste100-ru/SKILL.md) | Rewrites Russian text in simplified technical Russian following section 8.2 of GOST R 58049–2017. | [ztemerbekov/asd-ste100-ru-skill at `72d3f89`](https://github.com/ztemerbekov/asd-ste100-ru-skill/tree/72d3f8929ee3a65d0803ccd8cd6fabda1a227f62) · [MIT](skills/third-party/asd-ste100-ru/LICENSE) for the skill code and text |
+| Claude Code | `~/.claude/skills/<name>` | `/<name>`, or Claude picks it from the description |
+| Codex | `~/.agents/skills/<name>` | `$<name>`, or Codex picks it from the description |
 
-The upstream MIT license excludes the [GOST reference text](skills/third-party/asd-ste100-ru/gost-r-58049-8.2.md).
+The links point into this clone.
+Edits to a skill and `git pull` take effect in both agents without reinstalling.
+Run `install` again only after you add, rename, or remove a skill.
+It never removes a directory that it did not create.
+Skills that other tools installed stay as they are.
 
-## Use with Codex
+## Install on a laptop
 
-From your project's root, clone the collection directly into `.agents/skills`:
+Requirements: git and Python 3.9 or later.
 
 ```sh
-git clone git@github.com:nocturnalq/skills.git .agents/skills
+git clone git@github.com:nocturnalq/skills.git ~/github/skills
+~/github/skills/scripts/skills.py install
 ```
 
-Open Codex from the project root and select `$asd-ste100` or `$asd-ste100-ru`. Codex discovers the skills inside the clone automatically. [Codex skill locations](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+Restart Claude Code and Codex so they load the new skills.
 
-Run `git -C .agents/skills pull --ff-only` from the project root to update the collection.
+To install for one agent only, pass `--agent claude` or `--agent codex`.
 
-If the project already has a `.agents/skills` directory with skills in it, clone into `.agents/skills/collection` and use that path when pulling updates. To use the collection across all projects on a laptop, clone into `~/.agents/skills/collection`.
+`install` can report that you cannot write to a directory.
+The cause: a tool that ran with `sudo` created that directory.
+Take ownership once with the command it prints, then run `install` again.
 
-## Use with Claude Code
+To update:
 
-Copy the individual skill directory, such as `skills/third-party/asd-ste100`, into your project's `.claude/skills/` directory, then type `/asd-ste100`. [Claude Code skill locations](https://code.claude.com/docs/en/skills#choose-where-skills-load)
+```sh
+git -C ~/github/skills pull --ff-only
+~/github/skills/scripts/skills.py install
+```
 
-The checkers included with `asd-ste100` and `asd-ste100-ru` require Python 3.
+To remove every link that points into this collection, run `scripts/skills.py uninstall`.
 
-## Maintain the collection
+## Create a personal skill
 
-- **Add a personal skill.** Create `skills/personal/<name>/SKILL.md` with YAML frontmatter containing `name` and `description`. Use the same name for the directory and keep any supporting files beside `SKILL.md`.
-- **Add a third-party skill.** Copy the standalone skill and its supporting files into `skills/third-party/<name>/`. Keep its license and add a row to the catalog with the upstream URL and full commit SHA in the link.
-- **Update a third-party skill.** Compare the new upstream revision with the recorded one, replace the standalone skill snapshot, and update the catalog link.
+1. Create the skill from a template:
+
+   ```sh
+   scripts/skills.py new my-skill "Use when ... Triggers: ..."
+   ```
+
+   The name must be lowercase words joined by hyphens.
+   The description tells the agent when to use the skill, so name the situations and trigger phrases.
+
+2. Write the procedure in `skills/personal/my-skill/SKILL.md`.
+   Put scripts, references, and examples in the same directory and link to them from `SKILL.md`.
+3. Link the new skill and check the collection:
+
+   ```sh
+   scripts/skills.py install
+   scripts/skills.py check
+   ```
+
+4. Commit the skill together with the regenerated catalog in this README.
+
+## Add a third-party skill
+
+`add` does these steps:
+
+1. It clones the upstream repository.
+2. It copies the skill directory without dotfiles.
+3. It adds the repository license if the skill directory has no license.
+4. It pins the commit in `third-party.json`.
+5. It regenerates the catalog.
+
+Examples:
+
+```sh
+scripts/skills.py add owner/repo                       # repository with one skill
+scripts/skills.py add owner/repo --path skills/foo     # repository with several skills
+scripts/skills.py add https://gitlab.com/x/y.git --ref v2 --summary "One line for the catalog."
+scripts/skills.py install
+```
+
+Read the copied files before you commit them.
+A skill is instructions and scripts that your agents run with your permissions.
+
+Options:
+
+- `--path` selects the skill directory when the repository has more than one `SKILL.md`.
+- `--ref` follows a branch or tag instead of the default branch.
+- `--name` stores the skill under a different directory name.
+  The `name` in its `SKILL.md` must be the same, so edit it after `add`.
+- `--summary` sets the catalog text.
+  The default is the first sentence of the skill description.
+
+## Update third-party skills
+
+```sh
+scripts/skills.py update                # every third-party skill
+scripts/skills.py update asd-ste100     # one skill
+git diff -- skills/third-party          # review the upstream changes
+```
+
+`update` replaces the copy with the latest commit of the followed branch or tag and records the new commit.
+Do not edit copied files by hand, because the next `update` overwrites them.
+To change a third-party skill, copy it to `skills/personal/` under a new name.
+
+## Check the collection
+
+`scripts/skills.py check` fails in these cases:
+
+- A skill has no `SKILL.md`, or its frontmatter has no `name` or `description`.
+- A `name` is different from its directory name.
+- Two skills have the same `name`.
+- `third-party.json` and `skills/third-party/` do not agree.
+- The catalog below is out of date.
+
+CI runs the check and the tests on every push.
+Run the tests locally with `python3 -m unittest discover -s tests`.
+
+## Catalog
+
+<!-- BEGIN catalog: generated by `scripts/skills.py catalog`, do not edit -->
+
+| Skill | Kind | What it does | Source | License |
+| --- | --- | --- | --- | --- |
+| [asd-ste100](skills/third-party/asd-ste100/SKILL.md) | third-party | Rewrites ambiguous tool descriptions, prompts, and error messages in Simplified Technical English. | [danyuchn/asd-ste100-skill@`b390edb`](https://github.com/danyuchn/asd-ste100-skill/tree/b390edb3521d5bc53f9cba0d4f2abfd7311464c7) | [LICENSE](skills/third-party/asd-ste100/LICENSE) |
+| [asd-ste100-ru](skills/third-party/asd-ste100-ru/SKILL.md) | third-party | Rewrites Russian text in simplified technical Russian following section 8.2 of GOST R 58049-2017. | [ztemerbekov/asd-ste100-ru-skill@`72d3f89`](https://github.com/ztemerbekov/asd-ste100-ru-skill/tree/72d3f8929ee3a65d0803ccd8cd6fabda1a227f62/skills/asd-ste100-ru) | [LICENSE](skills/third-party/asd-ste100-ru/LICENSE) |
+
+<!-- END catalog -->
+
+The upstream MIT license of `asd-ste100-ru` excludes the [GOST reference text](skills/third-party/asd-ste100-ru/gost-r-58049-8.2.md).
+The checkers in `asd-ste100` and `asd-ste100-ru` require Python 3.

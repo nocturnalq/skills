@@ -1,5 +1,5 @@
 # Personal skills
 
-Give each skill a directory named after its `name` field. Put its `SKILL.md` and any files it uses in that directory.
+Create a skill here with `scripts/skills.py new <name> "<description>"`.
 
-See the [collection README](../../README.md) for import instructions.
+See the [collection README](../../README.md#create-a-personal-skill) for the full workflow.
