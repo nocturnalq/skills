@@ -11,10 +11,34 @@
     "commit": "72d3f8929ee3a65d0803ccd8cd6fabda1a227f62",
     "summary": "Rewrites Russian text in simplified technical Russian following section 8.2 of GOST R 58049-2017."
   },
+  "grill-me": {
+    "repo": "https://github.com/mattpocock/skills",
+    "path": "skills/productivity/grill-me",
+    "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+    "summary": "A relentless interview to sharpen a plan or design."
+  },
   "ponytail": {
     "repo": "https://github.com/DietrichGebert/ponytail",
     "path": "skills/ponytail",
     "commit": "5cc61361772831d090f2f4c37129580d3be692ff",
     "summary": "Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human understands in one read."
+  },
+  "to-spec": {
+    "repo": "https://github.com/mattpocock/skills",
+    "path": "skills/engineering/to-spec",
+    "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+    "summary": "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
+  },
+  "to-tickets": {
+    "repo": "https://github.com/mattpocock/skills",
+    "path": "skills/engineering/to-tickets",
+    "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+    "summary": "Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker)."
+  },
+  "wayfinder": {
+    "repo": "https://github.com/mattpocock/skills",
+    "path": "skills/engineering/wayfinder",
+    "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+    "summary": "Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear."
   }
 }
